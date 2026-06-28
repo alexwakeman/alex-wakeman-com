@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Single source of truth for the nature palette; mirrored in
+     tailwind.config.js (utility classes) and src/tree/palette.ts (canvas). */
+  --bark: #4a3728;
+  --bark-light: #6b4f3a;
+  --canopy-deep: #2f5d3a;
+  --canopy-mid: #4c8b5b;
+  --canopy-light: #8fbf7f;
+  --canopy-pale: #c9e4b8;
+  --parchment: #f5f1e6;
+  --parchment-dark: #eae3d2;
+  --bloom: #d9a441;
+  --ink: #1f2a24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A soft sky-to-ground wash for the hero. */
+.hero-sky {
+  background:
+    radial-gradient(120% 80% at 50% 18%, rgba(143, 191, 127, 0.18), transparent 60%),
+    linear-gradient(180deg, #fbfaf4 0%, var(--parchment) 55%, var(--parchment-dark) 100%);
+}
+
+/* Faint ground shadow beneath the tree. */
+.hero-ground::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 46%;
+  height: 36px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(31, 42, 36, 0.16), transparent 70%);
+  pointer-events: none;
+}

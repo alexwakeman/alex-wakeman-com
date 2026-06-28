@@ -6,7 +6,7 @@ Nature-themed landing page with a hand-built **2D canvas "digital tree"** that g
 
 ## Status
 
-🌱 **Greenfield — not yet built.** The full implementation plan lives in **[PLAN.md](./PLAN.md)** and is the source of truth for the build.
+🌳 **Both services built.** The secure FastAPI backend (stubbed AI Playground) and the React/Canvas frontend (growing tree, scroll experience, portfolio + Playground UI) are implemented and verified locally. Next: wire a real LLM provider and deploy the two services to Railway. The original spec lives in **[PLAN.md](./PLAN.md)**.
 
 ## Architecture
 
